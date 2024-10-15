@@ -29,7 +29,11 @@ app.use(express.static(path.join(__dirname, 'static')));
 
 /////////////////////////////////////////////
 // routes
+app.get('/quotes', async (req, res) => {
+	data = [{a: 2}, {b: 3}, {c: 4}];
+	res.json(data);
 
+});
 
 
 /////////////////////////////////////////////
