@@ -8,11 +8,11 @@ const showData = (data) => {
 document.getElementById("retrieve").addEventListener('click', async () => {
     console.log("hi");
     hideError();
-    const response = await fetch('/quotes');
+    const response = await fetch('/stuff.txt');
     console.log(response);
-    const data = await response.json();
+    const data = await response.text();
     console.log(data);
-    // showData(data);
+    showData(data);
 });
 
 const showError = (msg) => {
@@ -45,3 +45,18 @@ document.getElementById("bad_retrieve").addEventListener('click', async () => {
 });
 
 // retrieve json
+document.getElementById("retrieve_json").addEventListener('click', async () => {
+    hideError();
+    try {
+        const response = await fetch('/quotes');
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data);
+        } else {
+            showError(response.statusText);
+        }
+    } catch (e) {
+        showError("Network crapped out");
+        console.error(e);
+    }
+});

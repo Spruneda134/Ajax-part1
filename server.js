@@ -26,13 +26,23 @@ app.use(express.urlencoded({extended: false}));
 
 // serve static files
 app.use(express.static(path.join(__dirname, 'static')));
+app.use(express.json());
 
 /////////////////////////////////////////////
 // routes
 app.get('/quotes', async (req, res) => {
-	data = [{a: 2}, {b: 3}, {c: 4}];
-	res.json(data);
+    const quotes = await db.all('SELECT text FROM quotes');
+    res.json(quotes);
+});
 
+app.post('/addQuote', async (req, res) => {
+	console.log("stuff");
+	console.log(req.body);
+
+	db.run('INSERT INTO quotes (source, speaker, text) VALUES (?,?,?)',
+			[req.body.source, req.body.speaker, req.body.text]);
+
+	res.json({status: 'ok'});
 });
 
 
