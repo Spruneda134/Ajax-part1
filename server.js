@@ -35,6 +35,26 @@ app.get('/quotes', async (req, res) => {
     res.json(quotes);
 });
 
+app.post('/quote_search', async (req, res) => {
+    const searchString = req.body.query;
+    const words = searchString.split(' ');
+
+    const whereClauses = [];
+    const params = [];
+
+    for (const word of words) {
+        whereClauses.push('text LIKE ?');
+        params.push(`%${word}%`);
+    }
+
+    const whereStatement = whereClauses.join(' OR ');
+    const query = `SELECT * FROM quotes WHERE ${whereStatement}`;
+
+    const quotes = await db.all(query, params);
+    res.json(quotes);
+});
+
+
 app.post('/addQuote', async (req, res) => {
 	console.log("stuff");
 	console.log(req.body);
